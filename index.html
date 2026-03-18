@@ -3,867 +3,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IEEE EPI SB — Wake Up! 👋</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>IEEE EPI SB 🌙 Ramadan Special</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #F5C842;
-    --dark: #0A0A0F;
-    --card: #13131A;
-    --border: rgba(245,200,66,0.15);
-    --text: #F0EEE8;
-    --muted: #888;
-    --blue: #3B8BEB;
-    --green: #3DBF7A;
-    --red: #E24B4A;
-    --purple: #9B7FE8;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--dark);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+:root {
+  --gold:#F5C842;--dark:#07070F;--card:#0F0F1A;--border:rgba(245,200,66,0.12);
+  --text:#F2EFE8;--muted:#7A7A8A;--green:#3DBF7A;--red:#E05555;--blue:#5B9EF0;--purple:#A885F5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:0;animation:twinkle var(--d) var(--delay) infinite;}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--op)}}
+.page{position:relative;z-index:1;}
+section{max-width:860px;margin:0 auto;padding:5rem 1.5rem;}
+.center{text-align:center;}
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 70%);
-    border-radius: 50%;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    animation: pulse 4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
-  }
-  .hero-badge {
-    background: rgba(245,200,66,0.1);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-family: 'Syne', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 6px 18px;
-    border-radius: 999px;
-    margin-bottom: 2rem;
-    animation: fadeDown 0.8s ease both;
-  }
-  .hero h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 8vw, 6rem);
-    font-weight: 800;
-    line-height: 1.05;
-    animation: fadeDown 0.8s 0.15s ease both;
-  }
-  .hero h1 span { color: var(--gold); }
-  .hero-sub {
-    font-size: 1.15rem;
-    color: var(--muted);
-    max-width: 540px;
-    margin: 1.5rem auto 0;
-    line-height: 1.7;
-    animation: fadeDown 0.8s 0.3s ease both;
-  }
-  .hero-sub strong { color: var(--text); }
-  .scroll-hint {
-    margin-top: 3rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    animation: fadeDown 0.8s 0.5s ease both;
-  }
-  .scroll-arrow {
-    width: 24px; height: 24px;
-    border-right: 2px solid var(--gold);
-    border-bottom: 2px solid var(--gold);
-    transform: rotate(45deg);
-    animation: bounce 1.5s infinite;
-  }
-  @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
-  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;z-index:1;}
+.hero-moon{font-size:4rem;display:block;animation:sway 5s ease-in-out infinite;margin-bottom:1.5rem;}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.hero-badge{background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.3);color:var(--gold);font-family:'Syne',sans-serif;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;padding:5px 16px;border-radius:999px;margin-bottom:1.8rem;display:inline-block;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,8vw,5.5rem);font-weight:800;line-height:1.05;animation:fadeUp 1s ease both;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:500px;margin:1.4rem auto 0;line-height:1.75;animation:fadeUp 1s 0.2s ease both;}
+.hero-sub strong{color:var(--text);}
+.hero-cta{margin-top:2.5rem;animation:fadeUp 1s 0.4s ease both;}
+.btn-gold{background:var(--gold);color:#09090F;border:none;border-radius:12px;padding:0.85rem 2.2rem;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:opacity 0.2s,transform 0.1s;display:inline-block;text-decoration:none;}
+.btn-gold:hover{opacity:0.88;}
+.btn-gold:active{transform:scale(0.97);}
+.scroll-hint{margin-top:3rem;color:var(--muted);font-size:0.82rem;letter-spacing:0.1em;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s 0.6s ease both;}
+.arr{width:20px;height:20px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:bob 1.6s infinite;}
+@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(7px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 
-  /* SECTIONS */
-  section { padding: 5rem 1.5rem; max-width: 1000px; margin: 0 auto; }
-  .section-label {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
-  .lead {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 600px;
-    line-height: 1.8;
-    margin-bottom: 3rem;
-  }
+/* SECTIONS */
+.lbl{font-family:'Syne',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:0.8rem;}
+.lead{font-size:1rem;color:var(--muted);max-width:580px;line-height:1.8;margin-bottom:2.5rem;}
+hr.div{border:none;border-top:1px solid var(--border);max-width:860px;margin:0 auto;}
 
-  /* GHOST CARD */
-  .ghost-section { text-align: center; padding: 5rem 1.5rem; }
-  .ghost-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 3rem 2rem;
-    max-width: 680px;
-    margin: 0 auto;
-    position: relative;
-    overflow: hidden;
-  }
-  .ghost-emoji { font-size: 5rem; display: block; animation: float 3s ease-in-out infinite; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
-  .ghost-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin: 1rem 0 0.5rem;
-  }
-  .ghost-text { color: var(--muted); line-height: 1.7; font-size: 1rem; }
-  .ghost-meter {
-    margin-top: 2rem;
-    background: rgba(255,255,255,0.05);
-    border-radius: 999px;
-    height: 10px;
-    overflow: hidden;
-  }
-  .ghost-fill {
-    height: 100%;
-    width: 57%;
-    background: linear-gradient(90deg, var(--gold), #FF9800);
-    border-radius: 999px;
-    animation: growBar 2s ease both;
-  }
-  @keyframes growBar { from{width:0} }
-  .ghost-stats {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 1.5rem;
-    flex-wrap: wrap;
-  }
-  .ghost-stat span { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; display: block; }
-  .ghost-stat p { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+/* PERSONALITY QUIZ */
+.pq-wrap{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:2.5rem;max-width:720px;margin:0 auto;}
+.pq-intro{text-align:center;}
+.big-e{font-size:3.5rem;display:block;margin-bottom:1rem;}
+.pq-intro h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;}
+.pq-intro p{color:var(--muted);font-size:0.92rem;line-height:1.6;}
+.pq-start{margin-top:1.5rem;background:var(--gold);color:#09090F;border:none;border-radius:12px;padding:0.8rem 2rem;font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:opacity 0.2s;}
+.pq-start:hover{opacity:0.85;}
+.pq-prog{display:flex;gap:6px;margin-bottom:2rem;}
+.pq-bar{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,0.07);}
+.pq-bar.fill{background:var(--gold);}
+.pq-bar.half{background:rgba(245,200,66,0.35);}
+.pq-q{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:1.5rem;line-height:1.4;}
+.pq-choices{display:grid;gap:0.7rem;}
+.pq-c{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1rem 1.2rem;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.93rem;cursor:pointer;text-align:left;transition:all 0.18s;display:flex;align-items:center;gap:12px;}
+.pq-c:hover{background:rgba(245,200,66,0.06);border-color:rgba(245,200,66,0.25);}
+.pq-ico{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.pq-result{text-align:center;padding:1rem 0;}
+.res-big{font-size:4rem;display:block;margin-bottom:1rem;animation:pop 0.5s cubic-bezier(.36,2,.5,1) both;}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.res-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold);margin-bottom:0.5rem;}
+.res-desc{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:460px;margin:0 auto;}
+.res-tag{display:inline-block;margin-top:1rem;padding:4px 14px;border-radius:999px;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.3);color:var(--gold);font-size:0.78rem;letter-spacing:0.08em;}
+.replay{margin-top:1.8rem;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);border-radius:10px;padding:0.6rem 1.4rem;font-family:'Syne',sans-serif;font-size:0.85rem;cursor:pointer;transition:border-color 0.2s;}
+.replay:hover{border-color:rgba(255,255,255,0.35);}
 
-  /* BENEFIT CARDS */
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
-  .benefit-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.8rem;
-    transition: transform 0.2s, border-color 0.2s;
-    cursor: default;
-  }
-  .benefit-card:hover { transform: translateY(-4px); border-color: rgba(245,200,66,0.4); }
-  .card-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
-  .card-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
-  .card-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-  .card-tag {
-    display: inline-block;
-    margin-top: 1rem;
-    font-size: 0.72rem;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid;
-  }
-  .tag-gold { border-color: var(--gold); color: var(--gold); background: rgba(245,200,66,0.08); }
-  .tag-blue { border-color: var(--blue); color: var(--blue); background: rgba(59,139,235,0.08); }
-  .tag-green { border-color: var(--green); color: var(--green); background: rgba(61,191,122,0.08); }
-  .tag-purple { border-color: var(--purple); color: var(--purple); background: rgba(155,127,232,0.08); }
+/* TRIVIA */
+.tv-wrap{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:2.5rem;max-width:720px;margin:0 auto;}
+.tv-prog{display:flex;gap:6px;margin-bottom:2rem;}
+.tv-d{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,0.07);}
+.tv-d.done{background:var(--gold);}
+.tv-d.active{background:rgba(245,200,66,0.4);}
+.tv-q{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:1.5rem;line-height:1.4;}
+.tv-opts{display:grid;gap:0.75rem;}
+.tv-btn{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:13px;padding:0.9rem 1.1rem;color:var(--text);font-size:0.92rem;cursor:pointer;text-align:left;transition:all 0.18s;display:flex;align-items:center;gap:12px;}
+.tv-btn:hover:not(:disabled){background:rgba(245,200,66,0.05);border-color:rgba(245,200,66,0.2);}
+.tv-btn.correct{background:rgba(61,191,122,0.12);border-color:var(--green);color:var(--green);}
+.tv-btn.wrong{background:rgba(224,85,85,0.1);border-color:var(--red);color:var(--red);}
+.tv-letter{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.05);font-size:0.78rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tv-fb{margin-top:1.2rem;padding:0.9rem 1.1rem;border-radius:12px;font-size:0.9rem;line-height:1.6;display:none;}
+.tv-fb.show{display:block;animation:fadeUp 0.3s ease;}
+.tv-fb.ok{background:rgba(61,191,122,0.09);border:1px solid rgba(61,191,122,0.25);color:#3DBF7A;}
+.tv-fb.no{background:rgba(224,85,85,0.09);border:1px solid rgba(224,85,85,0.25);color:#E05555;}
+.tv-next-row{margin-top:1.2rem;display:flex;justify-content:flex-end;}
+.tv-next{background:var(--gold);color:#09090F;border:none;border-radius:10px;padding:0.65rem 1.5rem;font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;display:none;transition:opacity 0.2s;}
+.tv-next:hover{opacity:0.85;}
+.tv-score{display:none;text-align:center;padding:1rem 0;}
+.tv-score.show{display:block;animation:fadeUp 0.5s ease;}
+.ts-e{font-size:3rem;display:block;margin-bottom:0.8rem;}
+.ts-n{font-family:'Syne',sans-serif;font-size:4.5rem;font-weight:800;color:var(--gold);display:block;}
+.ts-m{color:var(--muted);margin-top:0.5rem;font-size:0.95rem;}
 
-  /* QUIZ */
-  .quiz-wrap {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2.5rem;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-  .quiz-q {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    line-height: 1.4;
-  }
-  .quiz-options { display: grid; gap: 0.8rem; }
-  .quiz-btn {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 0.9rem 1.2rem;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .quiz-btn:hover { background: rgba(245,200,66,0.08); border-color: rgba(245,200,66,0.3); }
-  .quiz-btn.correct { background: rgba(61,191,122,0.12); border-color: var(--green); color: #3DBF7A; }
-  .quiz-btn.wrong { background: rgba(226,75,74,0.12); border-color: var(--red); color: #E24B4A; }
-  .quiz-letter {
-    width: 28px; height: 28px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.06);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.8rem;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-  .quiz-result {
-    margin-top: 1.5rem;
-    padding: 1rem 1.2rem;
-    border-radius: 12px;
-    display: none;
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .quiz-result.show { display: block; animation: fadeIn 0.4s ease; }
-  .quiz-result.win { background: rgba(61,191,122,0.1); border: 1px solid rgba(61,191,122,0.3); color: #3DBF7A; }
-  .quiz-result.lose { background: rgba(226,75,74,0.1); border: 1px solid rgba(226,75,74,0.3); color: #E24B4A; }
-  .quiz-progress { display: flex; gap: 6px; margin-bottom: 1.5rem; }
-  .qp-dot { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.08); }
-  .qp-dot.done { background: var(--gold); }
-  .qp-dot.active { background: rgba(245,200,66,0.4); }
-  .quiz-nav {
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: flex-end;
-  }
-  .next-btn {
-    background: var(--gold);
-    color: #0A0A0F;
-    border: none;
-    border-radius: 10px;
-    padding: 0.7rem 1.6rem;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: none;
-    transition: opacity 0.2s;
-  }
-  .next-btn:hover { opacity: 0.85; }
-  .quiz-score {
-    text-align: center;
-    display: none;
-    padding: 1rem 0;
-  }
-  .score-big { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: var(--gold); }
-  .score-label { color: var(--muted); margin-top: 0.5rem; }
-  .score-emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
+/* BENEFITS */
+.b-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;}
+.b-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.7rem;transition:transform 0.2s,border-color 0.2s;}
+.b-card:hover{transform:translateY(-4px);border-color:rgba(245,200,66,0.3);}
+.b-icon{font-size:1.9rem;display:block;margin-bottom:1rem;}
+.b-title{font-family:'Syne',sans-serif;font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;}
+.b-text{font-size:0.84rem;color:var(--muted);line-height:1.65;}
+.b-pill{display:inline-block;margin-top:0.9rem;font-size:0.68rem;padding:3px 10px;border-radius:999px;border:1px solid;}
+.pg{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,0.07);}
+.pb{border-color:var(--blue);color:var(--blue);background:rgba(91,158,240,0.07);}
+.pp{border-color:var(--purple);color:var(--purple);background:rgba(168,133,245,0.07);}
+.pr{border-color:var(--green);color:var(--green);background:rgba(61,191,122,0.07);}
 
-  /* PLEDGE */
-  .pledge-section { text-align: center; }
-  .pledge-wrap {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 3rem 2rem;
-    max-width: 580px;
-    margin: 0 auto;
-  }
-  .pledge-title { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .pledge-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.6; }
-  .pledge-options { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
-  .pledge-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0.9rem 1.1rem;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.07);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: left;
-  }
-  .pledge-item:hover { border-color: rgba(245,200,66,0.3); background: rgba(245,200,66,0.04); }
-  .pledge-item.selected { border-color: var(--gold); background: rgba(245,200,66,0.08); }
-  .pledge-check {
-    width: 22px; height: 22px;
-    border: 1.5px solid rgba(255,255,255,0.2);
-    border-radius: 6px;
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s;
-    font-size: 0.7rem;
-  }
-  .pledge-item.selected .pledge-check { background: var(--gold); border-color: var(--gold); color: #0A0A0F; }
-  .pledge-label { font-size: 0.92rem; }
-  .pledge-btn {
-    width: 100%;
-    background: var(--gold);
-    color: #0A0A0F;
-    border: none;
-    border-radius: 12px;
-    padding: 0.9rem;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
-  }
-  .pledge-btn:hover { opacity: 0.88; }
-  .pledge-btn:active { transform: scale(0.98); }
-  .pledge-success {
-    display: none;
-    text-align: center;
-    padding: 1rem 0;
-  }
-  .pledge-success.show { display: block; animation: fadeIn 0.5s ease; }
-  .confetti-emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
-  .pledge-success h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .pledge-success p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+/* FINAL */
+.final{text-align:center;padding:6rem 2rem;border-top:1px solid var(--border);}
+.final-moon{font-size:3.5rem;display:block;margin-bottom:1.5rem;animation:sway 5s ease-in-out infinite;}
+.final h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:1rem;}
+.final h2 em{font-style:normal;color:var(--gold);}
+.final-msg{max-width:540px;margin:0 auto;color:var(--muted);font-size:1rem;line-height:1.8;}
+.final-msg strong{color:var(--text);}
+.f-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem 2.5rem;max-width:500px;margin:2.5rem auto 0;text-align:left;}
+.f-row{display:flex;gap:12px;align-items:flex-start;padding:0.7rem 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.f-row:last-child{border-bottom:none;}
+.f-e{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.f-t{font-size:0.88rem;color:var(--muted);line-height:1.5;}
+.f-t strong{color:var(--text);}
 
-  /* TIMELINE */
-  .timeline { position: relative; padding-left: 2rem; }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 7px; top: 0; bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-  }
-  .tl-item { position: relative; margin-bottom: 2rem; }
-  .tl-dot {
-    position: absolute;
-    left: -2rem;
-    top: 4px;
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 2px solid var(--dark);
-  }
-  .tl-date { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.3rem; font-family: 'Syne', sans-serif; }
-  .tl-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
-  .tl-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-  .tl-coming .tl-dot { background: transparent; border-color: rgba(255,255,255,0.2); }
-  .tl-coming .tl-title { color: var(--muted); }
-
-  /* FOOTER CTA */
-  .footer-cta {
-    text-align: center;
-    padding: 6rem 2rem;
-    border-top: 1px solid var(--border);
-  }
-  .cta-headline {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 800;
-    margin-bottom: 1rem;
-  }
-  .cta-headline span { color: var(--gold); }
-  .cta-sub { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
-  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--gold);
-    color: #0A0A0F;
-    border: none;
-    border-radius: 12px;
-    padding: 0.9rem 2rem;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-  .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 12px;
-    padding: 0.9rem 2rem;
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: border-color 0.2s;
-  }
-  .btn-ghost:hover { border-color: rgba(255,255,255,0.35); }
-
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-
-  /* MEME STRIP */
-  .meme-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-  .meme-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.8rem 1.2rem;
-    text-align: center;
-  }
-  .meme-card .big { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
-  .meme-top { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
-  .meme-bottom { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; }
-
-  /* COUNTDOWN */
-  .countdown-wrap {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    margin: 2rem 0;
-  }
-  .count-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.2rem 1.6rem;
-    text-align: center;
-    min-width: 80px;
-  }
-  .count-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: var(--gold);
-    display: block;
-  }
-  .count-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-
-  @media(max-width: 600px) {
-    .quiz-wrap, .pledge-wrap, .ghost-card { padding: 1.8rem 1.2rem; }
-    h2 { font-size: 1.8rem; }
-  }
+@media(max-width:600px){
+  .pq-wrap,.tv-wrap{padding:1.6rem 1.1rem;}
+  h2{font-size:1.7rem;}
+  .f-card{padding:1.5rem 1.2rem;}
+}
 </style>
 </head>
 <body>
 
+<div class="stars" id="stars"></div>
+
+<div class="page">
+
 <!-- HERO -->
 <div class="hero">
+  <span class="hero-moon">🌙</span>
   <div class="hero-badge">IEEE EPI Student Branch · Ramadan 2025</div>
-  <h1>Hey.<br>We <span>miss</span> you.</h1>
-  <p class="hero-sub">
-    You're an IEEE member — that's actually <strong>awesome</strong>.<br>
-    So why have we not seen you in a while? 👀
-  </p>
+  <h1>Happy<br><em>Ramadan,</em><br>Engineer! ✨</h1>
+  <p class="hero-sub">Your SB made something <strong>fun</strong> just for you —<br>a little game, a little quiz, and a surprise at the end 🎁</p>
+  <div class="hero-cta">
+    <a href="#pq" class="btn-gold">Let's go →</a>
+  </div>
   <div class="scroll-hint">
-    <span>Scroll down, it's worth it</span>
-    <div class="scroll-arrow"></div>
+    <span>scroll to start</span>
+    <div class="arr"></div>
   </div>
 </div>
 
-<!-- GHOST MEMBERS -->
-<div class="ghost-section">
-  <div class="ghost-card">
-    <span class="ghost-emoji">👻</span>
-    <div class="ghost-title">The Ghost Member Problem</div>
-    <p class="ghost-text">
-      We have <strong style="color:var(--text)">70 members</strong> in IEEE EPI SB.<br>
-      Only <strong style="color:var(--green)">30 of you show up.</strong><br>
-      The other <strong style="color:var(--gold)">40</strong>… vanished into the Ramadan night. 🌙
-    </p>
-    <div class="ghost-meter">
-      <div class="ghost-fill"></div>
+<hr class="div">
+
+<!-- PERSONALITY QUIZ -->
+<section id="pq">
+  <div class="lbl">Round 1 · Personality quiz</div>
+  <h2>What kind of engineer are you? 🤔</h2>
+  <p class="lead">5 fun questions. Zero right or wrong answers. Find out your IEEE engineer type.</p>
+
+  <div class="pq-wrap">
+    <div id="pqIntro">
+      <div class="pq-intro">
+        <span class="big-e">🧬</span>
+        <h3>Discover your engineer personality</h3>
+        <p>Answer honestly. Or chaotically. Either way it'll be accurate and slightly scary.<br>Your result reveals which IEEE superpower matches your vibe.</p>
+        <button class="pq-start" onclick="startPQ()">Start ✨</button>
+      </div>
     </div>
-    <div class="ghost-stats">
-      <div class="ghost-stat"><span style="color:var(--green)">30</span><p>Active ✅</p></div>
-      <div class="ghost-stat"><span style="color:var(--gold)">40</span><p>Ghosts 👻</p></div>
-      <div class="ghost-stat"><span>57%</span><p>Ghosting rate</p></div>
+    <div id="pqGame" style="display:none;">
+      <div class="pq-prog" id="pqProg"></div>
+      <div id="pqBody"></div>
     </div>
-    <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--muted)">
-      The Ramadan break is almost over. This is your sign.
-    </p>
+    <div id="pqResult" style="display:none;">
+      <div class="pq-result">
+        <span class="res-big" id="rE"></span>
+        <div class="res-title" id="rT"></div>
+        <p class="res-desc" id="rD"></p>
+        <span class="res-tag" id="rTag"></span>
+        <br>
+        <button class="replay" onclick="resetPQ()">Retake quiz 🔁</button>
+      </div>
+    </div>
   </div>
+</section>
+
+<hr class="div">
+
+<!-- TRIVIA -->
+<section id="tv">
+  <div class="lbl">Round 2 · IEEE trivia</div>
+  <h2>The IEEE knowledge challenge 🧠</h2>
+  <p class="lead">6 quick questions about IEEE. Some are easy, some will surprise you — all of them are worth knowing.</p>
+
+  <div class="tv-wrap">
+    <div id="tvInner">
+      <div class="tv-prog" id="tvProg"></div>
+      <div class="tv-q" id="tvQ"></div>
+      <div class="tv-opts" id="tvOpts"></div>
+      <div class="tv-fb" id="tvFb"></div>
+      <div class="tv-next-row"><button class="tv-next" id="tvNext" onclick="tNext()">Next →</button></div>
+    </div>
+    <div class="tv-score" id="tvScore">
+      <span class="ts-e" id="tsE"></span>
+      <span class="ts-n" id="tsN"></span>
+      <p class="ts-m" id="tsM"></p>
+      <div style="margin-top:1.5rem;">
+        <button class="btn-gold" onclick="resetTrivia()" style="font-size:0.88rem;padding:0.7rem 1.6rem;">Play again 🔁</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- BENEFITS -->
+<section>
+  <div class="lbl">Your IEEE perks</div>
+  <h2>What your membership unlocks 🔓</h2>
+  <p class="lead">You're part of the world's largest technical professional organization. Here's a glimpse of what that actually means for you.</p>
+  <div class="b-grid">
+    <div class="b-card">
+      <span class="b-icon">📚</span>
+      <div class="b-title">IEEE Xplore Library</div>
+      <p class="b-text">Over 5 million research papers, journals and conference proceedings. Your thesis just got a powerful ally.</p>
+      <span class="b-pill pb">Free access</span>
+    </div>
+    <div class="b-card">
+      <span class="b-icon">🌍</span>
+      <div class="b-title">Global Network</div>
+      <p class="b-text">400,000+ engineers across 160+ countries. Your student branch is your local entry into a truly global family.</p>
+      <span class="b-pill pg">160+ countries</span>
+    </div>
+    <div class="b-card">
+      <span class="b-icon">🏆</span>
+      <div class="b-title">Competitions & Prizes</div>
+      <p class="b-text">Student competitions, hackathons, and challenges with recognition, prizes, and real-world experience on the line.</p>
+      <span class="b-pill pp">Prestige</span>
+    </div>
+    <div class="b-card">
+      <span class="b-icon">📜</span>
+      <div class="b-title">Certificates & Recognition</div>
+      <p class="b-text">Attendance, participation and achievement certificates that genuinely stand out on your CV and LinkedIn profile.</p>
+      <span class="b-pill pr">Career boost</span>
+    </div>
+    <div class="b-card">
+      <span class="b-icon">🔧</span>
+      <div class="b-title">Workshops & Training</div>
+      <p class="b-text">Hands-on technical sessions, talks and skill-building workshops organized around what you actually need.</p>
+      <span class="b-pill pg">Practical skills</span>
+    </div>
+    <div class="b-card">
+      <span class="b-icon">🤝</span>
+      <div class="b-title">Real Connections</div>
+      <p class="b-text">The people around you in IEEE EPI SB are your future colleagues, co-founders, and friends. That matters.</p>
+      <span class="b-pill pb">Community</span>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FINAL MESSAGE -->
+<div class="final">
+  <span class="final-moon">🌙</span>
+  <h2>We're glad you're<br>one of <em>ours</em> 💛</h2>
+  <p class="final-msg">
+    Being part of <strong>IEEE EPI Student Branch</strong> means you already chose the right path.<br><br>
+    This Ramadan, while the nights are quiet and the dates are sweet, just know your SB is here — building, growing, and always happy to have you with us.
+  </p>
+
+  <div class="f-card">
+    <div class="f-row">
+      <span class="f-e">✨</span>
+      <p class="f-t"><strong>You are a valued member of IEEE EPI SB.</strong> That's not just a label — it's a community that genuinely believes in what you're capable of.</p>
+    </div>
+    <div class="f-row">
+      <span class="f-e">🚀</span>
+      <p class="f-t"><strong>Exciting things are coming after Eid.</strong> Workshops, events, competitions — and we want you part of every single one.</p>
+    </div>
+    <div class="f-row">
+      <span class="f-e">💬</span>
+      <p class="f-t"><strong>Our Messenger group is always open.</strong> Drop a message, share an idea, or just say hi — we genuinely love hearing from members.</p>
+    </div>
+    <div class="f-row">
+      <span class="f-e">🌙</span>
+      <p class="f-t"><strong>Ramadan Mubarak</strong> from every one of us at IEEE EPI SB. May this month bring you peace, clarity, and great engineering inspiration.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:3rem;font-size:0.9rem;color:var(--muted);">With love and solder fumes,<br><strong style="color:var(--gold)">IEEE EPI Student Branch</strong> 🔌</p>
+  <p style="margin-top:1.5rem;font-size:0.75rem;color:rgba(255,255,255,0.18);">IEEE EPI SB · Ramadan 2025</p>
 </div>
 
-<hr class="divider">
-
-<!-- WHY IEEE -->
-<section>
-  <div class="section-label">Wait — what do I get from this?</div>
-  <h2>Reasons to stop ghosting us 🙃</h2>
-  <p class="lead">Seriously though — your IEEE membership has real perks. Here's what you're literally leaving on the table.</p>
-  <div class="cards-grid">
-    <div class="benefit-card">
-      <span class="card-icon">🎓</span>
-      <div class="card-title">Certifications & Skills</div>
-      <p class="card-text">Access to workshops, training sessions, and IEEE-backed certifications that actually look good on a CV. Companies recognize them.</p>
-      <span class="card-tag tag-gold">Career boost</span>
-    </div>
-    <div class="benefit-card">
-      <span class="card-icon">🌍</span>
-      <div class="card-title">Global Network</div>
-      <p class="card-text">Over 400,000 engineers worldwide. Your SB is your local entry point to a network that spans every continent.</p>
-      <span class="card-tag tag-blue">Networking</span>
-    </div>
-    <div class="benefit-card">
-      <span class="card-icon">🏆</span>
-      <div class="card-title">Competitions & Awards</div>
-      <p class="card-text">IEEE runs competitions where students win prizes, recognition, and experiences you literally can't get anywhere else.</p>
-      <span class="card-tag tag-purple">Prestige</span>
-    </div>
-    <div class="benefit-card">
-      <span class="card-icon">📄</span>
-      <div class="card-title">Research & Publications</div>
-      <p class="card-text">Access to thousands of IEEE research papers and the chance to publish your own work through the SB.</p>
-      <span class="card-tag tag-green">Knowledge</span>
-    </div>
-    <div class="benefit-card">
-      <span class="card-icon">🤝</span>
-      <div class="card-title">Real Friendships</div>
-      <p class="card-text">The people in this SB are going to be your colleagues, co-founders, and friends for years. Show up and meet them.</p>
-      <span class="card-tag tag-gold">Community</span>
-    </div>
-    <div class="benefit-card">
-      <span class="card-icon">⚡</span>
-      <div class="card-title">Events & Experiences</div>
-      <p class="card-text">Hackathons, field visits, talks from industry experts — and yes, free food sometimes. We don't judge.</p>
-      <span class="card-tag tag-blue">Fun</span>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- MEME STRIP -->
-<section>
-  <div class="section-label">We're not mad, we're just...</div>
-  <h2>Honestly a little dramatic about it 🎭</h2>
-  <div class="meme-strip">
-    <div class="meme-card">
-      <span class="big">😭</span>
-      <div class="meme-top">IEEE EPI SB checking the attendance list</div>
-      <div class="meme-bottom">"Where did they go?"</div>
-    </div>
-    <div class="meme-card">
-      <span class="big">🕵️</span>
-      <div class="meme-top">Us trying to find the inactive members</div>
-      <div class="meme-bottom">Full detective mode</div>
-    </div>
-    <div class="meme-card">
-      <span class="big">🫵</span>
-      <div class="meme-top">The inactive member reading this page</div>
-      <div class="meme-bottom">Yeah. We're talking to YOU.</div>
-    </div>
-    <div class="meme-card">
-      <span class="big">🎉</span>
-      <div class="meme-top">What happens when you come back</div>
-      <div class="meme-bottom">This energy. Non-stop.</div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- QUIZ -->
-<section>
-  <div class="section-label">Quick challenge</div>
-  <h2>The IEEE Trivia Gauntlet 🧠</h2>
-  <p class="lead">5 questions. No stakes. Pure bragging rights. Let's see if that IEEE membership is living rent-free in your brain.</p>
-  <div class="quiz-wrap">
-    <div class="quiz-progress" id="quizProgress"></div>
-    <div id="quizInner">
-      <div class="quiz-q" id="quizQ"></div>
-      <div class="quiz-options" id="quizOpts"></div>
-      <div class="quiz-result" id="quizResult"></div>
-      <div class="quiz-nav"><button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button></div>
-    </div>
-    <div class="quiz-score" id="quizScore">
-      <span class="score-emoji" id="scoreEmoji"></span>
-      <div class="score-big" id="scoreBig"></div>
-      <div class="score-label" id="scoreLabel"></div>
-      <div style="margin-top:1.5rem">
-        <button class="btn-primary" onclick="resetQuiz()">Play again 🔁</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- COUNTDOWN -->
-<section style="text-align:center">
-  <div class="section-label">Eid is coming</div>
-  <h2>Ramadan countdown ⏳</h2>
-  <p class="lead" style="margin:0 auto 2rem">The holiday has ~14 days left. After Eid, the SB goes full throttle. Will you be part of it?</p>
-  <div class="countdown-wrap" id="countdown"></div>
-  <p style="color:var(--muted); font-size:0.85rem">After Eid al-Fitr · IEEE EPI SB restarts at full speed</p>
-</section>
-
-<hr class="divider">
-
-<!-- UPCOMING -->
-<section>
-  <div class="section-label">What's coming after Eid</div>
-  <h2>Mark your calendar 📅</h2>
-  <p class="lead">Here's a sneak peek at what we're planning — you'll want to be there.</p>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-date">Post-Eid · Week 1</div>
-      <div class="tl-title">Grand SB Kickoff Session</div>
-      <div class="tl-text">In-person meetup. Get to know the team, vote on what YOU want the SB to focus on this semester. Food involved. Probably.</div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-date">Post-Eid · Week 2</div>
-      <div class="tl-title">Technical Workshop Series</div>
-      <div class="tl-text">Hands-on workshops from topics voted by members. Your preference actually shapes what we build.</div>
-    </div>
-    <div class="tl-item tl-coming">
-      <div class="tl-dot"></div>
-      <div class="tl-date">Coming soon</div>
-      <div class="tl-title">IEEE Regional Competition Prep</div>
-      <div class="tl-text">Team formation and coaching for upcoming IEEE regional student competitions. Beginners welcome.</div>
-    </div>
-    <div class="tl-item tl-coming">
-      <div class="tl-dot"></div>
-      <div class="tl-date">Semester end</div>
-      <div class="tl-title">Annual SB Ceremony & Awards</div>
-      <div class="tl-text">Recognition for active members, certificates, and an evening to celebrate what we built together.</div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- PLEDGE -->
-<section class="pledge-section">
-  <div class="section-label">One small step</div>
-  <h2>Make a micro-commitment 🤝</h2>
-  <p class="lead" style="margin:0 auto 3rem">No pressure. No 5-hour workshops. Just pick ONE thing you're willing to do after Eid. That's it.</p>
-  <div class="pledge-wrap">
-    <div id="pledgeForm">
-      <div class="pledge-title">I, an IEEE EPI member,</div>
-      <p class="pledge-sub">hereby solemnly and non-bindingly commit to at least ONE of the following:</p>
-      <div class="pledge-options" id="pledgeOpts">
-        <div class="pledge-item" onclick="togglePledge(this)">
-          <div class="pledge-check">✓</div>
-          <div class="pledge-label">🙋 Show up to the Post-Eid kickoff meeting</div>
-        </div>
-        <div class="pledge-item" onclick="togglePledge(this)">
-          <div class="pledge-check">✓</div>
-          <div class="pledge-label">💬 Reply to ONE message in the group chat</div>
-        </div>
-        <div class="pledge-item" onclick="togglePledge(this)">
-          <div class="pledge-check">✓</div>
-          <div class="pledge-label">🧑‍💻 Attend at least one technical workshop</div>
-        </div>
-        <div class="pledge-item" onclick="togglePledge(this)">
-          <div class="pledge-check">✓</div>
-          <div class="pledge-label">🤝 Introduce myself to one person I don't know yet</div>
-        </div>
-        <div class="pledge-item" onclick="togglePledge(this)">
-          <div class="pledge-check">✓</div>
-          <div class="pledge-label">💡 Share an idea or topic I want the SB to cover</div>
-        </div>
-      </div>
-      <button class="pledge-btn" onclick="submitPledge()">Seal the deal 🤝</button>
-    </div>
-    <div class="pledge-success" id="pledgeSuccess">
-      <span class="confetti-emoji">🎊</span>
-      <h3>You're officially unghostable now!</h3>
-      <p>We're holding you to this (in the most supportive, zero-pressure way possible).<br>See you after Eid! Ramadan Mubarak 🌙</p>
-      <div style="margin-top:1.5rem; padding:1rem; background:rgba(245,200,66,0.08); border:1px solid rgba(245,200,66,0.2); border-radius:12px;">
-        <p style="font-size:0.85rem; color:var(--gold)">📲 Join the Messenger group if you're not already in — that's where everything happens.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER CTA -->
-<div class="footer-cta">
-  <div class="cta-headline">Ramadan Mubarak<br>from <span>IEEE EPI SB</span> 🌙</div>
-  <p class="cta-sub">We built this just to say: we see you, we appreciate you, and the door is always open. No guilt. Just come back.</p>
-  <div class="cta-btns">
-    <a href="https://www.ieee.org/membership/students/index.html" target="_blank" class="btn-primary">Explore IEEE benefits →</a>
-    <a href="https://m.me" class="btn-ghost">Message us 💬</a>
-  </div>
-  <p style="margin-top:3rem; font-size:0.8rem; color:var(--muted)">IEEE EPI Student Branch · Made with ❤️ and mild desperation</p>
 </div>
 
 <script>
-  // QUIZ
-  const questions = [
-    {
-      q: "What does IEEE stand for?",
-      opts: [
-        "Institute of Electrical and Electronics Engineers",
-        "International Engineering and Electronics Exchange",
-        "Institute for Emerging Engineering Education",
-        "Incredible Engineers Eating Everything"
-      ],
-      ans: 0,
-      fun: "Founded in 1963 — older than your grandparents' TV!"
-    },
-    {
-      q: "How many members does IEEE have worldwide?",
-      opts: ["Around 40,000", "Around 150,000", "Over 400,000", "Over 2 million"],
-      ans: 2,
-      fun: "400,000+ engineers. You're literally part of a global army of nerds. Be proud."
-    },
-    {
-      q: "What does an IEEE Student Branch allow you to do?",
-      opts: [
-        "Only attend boring seminars",
-        "Network, compete, publish and grow professionally",
-        "Skip exams with a valid excuse",
-        "Get free pizza every week"
-      ],
-      ans: 1,
-      fun: "The pizza part was a lie. But the rest? 100% real."
-    },
-    {
-      q: "What is the IEEE Xplore digital library used for?",
-      opts: [
-        "Browsing memes",
-        "Accessing millions of technical research papers",
-        "Watching IEEE-approved TikToks",
-        "Playing IEEE-themed video games"
-      ],
-      ans: 1,
-      fun: "Millions of papers. Your thesis research just got a whole lot easier."
-    },
-    {
-      q: "Why should YOU come back to IEEE EPI SB after Eid?",
-      opts: [
-        "Because the chair made this whole website",
-        "Because your network = your net worth",
-        "Because certificates look amazing on LinkedIn",
-        "All of the above, honestly"
-      ],
-      ans: 3,
-      fun: "Trick question. Every answer is correct. See you after Eid. 😉"
-    }
-  ];
-  let current = 0, score = 0, answered = false;
-  function buildProgress() {
-    const p = document.getElementById('quizProgress');
-    p.innerHTML = questions.map((_, i) =>
-      `<div class="qp-dot ${i < current ? 'done' : i === current ? 'active' : ''}"></div>`
-    ).join('');
+// Stars
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');s.className='star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*6}s;--op:${0.15+Math.random()*0.5}`;
+    c.appendChild(s);
   }
-  function loadQ() {
-    answered = false;
-    const q = questions[current];
-    document.getElementById('quizQ').textContent = (current+1) + '. ' + q.q;
-    document.getElementById('quizOpts').innerHTML = q.opts.map((o, i) =>
-      `<button class="quiz-btn" onclick="answer(this,${i})"><span class="quiz-letter">${'ABCD'[i]}</span>${o}</button>`
-    ).join('');
-    document.getElementById('quizResult').className = 'quiz-result';
-    document.getElementById('nextBtn').style.display = 'none';
-    buildProgress();
-  }
-  function answer(btn, idx) {
-    if (answered) return;
-    answered = true;
-    const q = questions[current];
-    document.querySelectorAll('.quiz-btn').forEach((b, i) => {
-      b.disabled = true;
-      if (i === q.ans) b.classList.add('correct');
-      else if (i === idx) b.classList.add('wrong');
-    });
-    const r = document.getElementById('quizResult');
-    if (idx === q.ans) { score++; r.className='quiz-result win show'; r.innerHTML='✅ Correct! ' + q.fun; }
-    else { r.className='quiz-result lose show'; r.innerHTML='❌ Not quite — ' + q.fun; }
-    document.getElementById('nextBtn').style.display = current < questions.length - 1 ? 'block' : 'none';
-    if (current === questions.length - 1) setTimeout(showScore, 1200);
-  }
-  function nextQuestion() { current++; loadQ(); }
-  function showScore() {
-    document.getElementById('quizInner').style.display = 'none';
-    const s = document.getElementById('quizScore');
-    s.style.display = 'block';
-    const pct = Math.round((score / questions.length) * 100);
-    document.getElementById('scoreBig').textContent = score + '/' + questions.length;
-    const msgs = [[0,1,'😬','Yikes. But hey, that\'s why you need to come to our sessions!'], [2,3,'🤔','Not bad! A few sessions and you\'ll ace this.'], [4,4,'😎','Solid! You clearly know your stuff.'], [5,5,'🏆','Perfect score! You\'re basically the IEEE chair already.']];
-    for (const [lo, hi, emoji, label] of msgs) {
-      if (score >= lo && score <= hi) {
-        document.getElementById('scoreEmoji').textContent = emoji;
-        document.getElementById('scoreLabel').textContent = label;
-        break;
-      }
-    }
-  }
-  function resetQuiz() {
-    current = 0; score = 0; answered = false;
-    document.getElementById('quizScore').style.display = 'none';
-    document.getElementById('quizInner').style.display = 'block';
-    loadQ();
-  }
-  loadQ();
+})();
 
-  // PLEDGE
-  function togglePledge(el) {
-    el.classList.toggle('selected');
-  }
-  function submitPledge() {
-    const selected = document.querySelectorAll('.pledge-item.selected');
-    if (selected.length === 0) {
-      alert('Pick at least one thing — even the tiny one! 😄');
-      return;
-    }
-    document.getElementById('pledgeForm').style.display = 'none';
-    document.getElementById('pledgeSuccess').classList.add('show');
-  }
+// PERSONALITY QUIZ
+const pqQs=[
+  {q:"It's 11 PM in Ramadan. What are you doing?",cs:[
+    {e:"📖",t:"Reading something technical"},{e:"💻",t:"Coding a random side project"},
+    {e:"🎮",t:"Gaming until Suhoor"},{e:"🤝",t:"Deep conversations with friends"}]},
+  {q:"Which challenge excites you the most?",cs:[
+    {e:"⚡",t:"Making devices use less energy"},{e:"🤖",t:"Teaching machines to think"},
+    {e:"📡",t:"Connecting people across distances"},{e:"🔒",t:"Making systems safe and secure"}]},
+  {q:"Someone asks you to explain a circuit. You:",cs:[
+    {e:"📐",t:"Draw a perfect schematic"},{e:"🗣️",t:"Explain it like a story"},
+    {e:"🔧",t:"Build a quick prototype to show"},{e:"🔍",t:"Find a research paper about it"}]},
+  {q:"Your ideal IEEE SB event is:",cs:[
+    {e:"🏆",t:"A competition I can actually win"},{e:"🎤",t:"A talk from an industry engineer"},
+    {e:"🛠️",t:"A hands-on technical workshop"},{e:"☕",t:"A chill networking session"}]},
+  {q:"Choose your engineering superpower:",cs:[
+    {e:"🧠",t:"Solve any algorithm instantly"},{e:"🎨",t:"Design things people love using"},
+    {e:"🌐",t:"Build systems at global scale"},{e:"💡",t:"Turn ideas into real products"}]}
+];
+const pqRes=[
+  {e:"⚡",t:"The Voltage Wizard",d:"Pure technical curiosity runs through you. You're the one who actually reads the datasheet — and understands every line. IEEE Xplore was made for people like you.",tag:"Technical Powerhouse"},
+  {e:"🤖",t:"The Innovation Architect",d:"You see what doesn't exist yet and start building. Side projects at midnight? That's just Tuesday. There's a startup in your future — maybe multiple.",tag:"Builder Mindset"},
+  {e:"🌐",t:"The Network Node",d:"You understand that the best results come from connecting people and systems. You're the person every team needs — and doesn't appreciate enough.",tag:"Connector"},
+  {e:"🔬",t:"The Deep Diver",d:"You don't just want the answer — you want to understand the WHY behind it. That intellectual depth is exactly what makes great engineers and researchers.",tag:"Research-Driven"}
+];
+let pqA=[],pqC=0;
+function startPQ(){
+  document.getElementById('pqIntro').style.display='none';
+  document.getElementById('pqGame').style.display='block';
+  renderPQ();
+}
+function renderPQ(){
+  buildPQProg();
+  if(pqC>=pqQs.length){showPQRes();return;}
+  const q=pqQs[pqC];
+  document.getElementById('pqBody').innerHTML=
+    `<div class="pq-q">${pqC+1}. ${q.q}</div>
+     <div class="pq-choices">${q.cs.map((c,i)=>
+       `<button class="pq-c" onclick="pickPQ(${i})"><span class="pq-ico">${c.e}</span>${c.t}</button>`
+     ).join('')}</div>`;
+}
+function buildPQProg(){
+  document.getElementById('pqProg').innerHTML=pqQs.map((_,i)=>
+    `<div class="pq-bar ${i<pqC?'fill':i===pqC?'half':''}"></div>`).join('');
+}
+function pickPQ(i){pqA.push(i);pqC++;renderPQ();}
+function showPQRes(){
+  document.getElementById('pqGame').style.display='none';
+  const counts=[0,0,0,0];
+  pqA.forEach(a=>counts[a]++);
+  const top=counts.indexOf(Math.max(...counts));
+  const r=pqRes[top];
+  document.getElementById('rE').textContent=r.e;
+  document.getElementById('rT').textContent=r.t;
+  document.getElementById('rD').textContent=r.d;
+  document.getElementById('rTag').textContent=r.tag;
+  document.getElementById('pqResult').style.display='block';
+}
+function resetPQ(){
+  pqA=[];pqC=0;
+  document.getElementById('pqResult').style.display='none';
+  document.getElementById('pqGame').style.display='block';
+  renderPQ();
+}
 
-  // COUNTDOWN to Eid (approx March 30, 2025 — adjust year as needed)
-  function updateCountdown() {
-    const eid = new Date('2025-03-30T06:00:00');
-    const now = new Date();
-    const diff = eid - now;
-    if (diff <= 0) { document.getElementById('countdown').innerHTML = '<p style="color:var(--gold);font-family:Syne;font-size:1.2rem">🎉 Eid Mubarak! The SB is back!</p>'; return; }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    document.getElementById('countdown').innerHTML = [
-      ['Days', d], ['Hours', h], ['Minutes', m], ['Seconds', s]
-    ].map(([l, v]) => `<div class="count-box"><span class="count-num">${String(v).padStart(2,'0')}</span><span class="count-label">${l}</span></div>`).join('');
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+// TRIVIA
+const tvQs=[
+  {q:"What does IEEE stand for?",
+   opts:["Institute of Electrical and Electronics Engineers","International Engineering and Electronics Exchange","Institute for Emerging Engineering Education","Incredible Engineers Eating Everything"],
+   ans:0,ok:"✅ Correct! Founded in 1963 — it's older than most of our parents' first TVs.",no:"❌ It's the Institute of Electrical and Electronics Engineers, founded in 1963!"},
+  {q:"How many members does IEEE have worldwide?",
+   opts:["Around 50,000","Around 150,000","Over 400,000","Over 2 million"],
+   ans:2,ok:"✅ Over 400,000 engineers across 160+ countries. You're part of something huge.",no:"❌ Over 400,000 members worldwide — a global army of engineers."},
+  {q:"What is IEEE Xplore?",
+   opts:["A gaming platform for engineers","A digital library with millions of technical papers","An IEEE social network","A job board exclusively for engineers"],
+   ans:1,ok:"✅ Millions of papers, journals and standards — your research superpower.",no:"❌ It's a massive digital library with millions of technical papers. It's incredible."},
+  {q:"When was IEEE founded?",
+   opts:["1884","1963","1945","1972"],
+   ans:1,ok:"✅ 1963! Born from a merger of two older engineering societies. A rich history.",no:"❌ IEEE was founded in 1963, merging the AIEE and IRE societies."},
+  {q:"What is the main purpose of an IEEE Student Branch?",
+   opts:["Replace university departments","Connect students to IEEE and professional development","Organize only academic exams","Manage student grades"],
+   ans:1,ok:"✅ Exactly — connecting YOU to opportunities, networks, and real growth.",no:"❌ Student Branches connect you to the IEEE ecosystem: workshops, competitions, and global networks."},
+  {q:"Which of these is a real benefit of IEEE student membership?",
+   opts:["Discounts on textbooks","Access to IEEE Xplore research library","Eligibility for student competitions","All of the above"],
+   ans:3,ok:"✅ ALL of the above — and even more. Your membership is more powerful than you think! 💪",no:"❌ All three! Your IEEE membership packs a serious punch — and there's even more beyond these."}
+];
+let tC=0,tSc=0,tAns=false;
+function buildTProg(){
+  document.getElementById('tvProg').innerHTML=tvQs.map((_,i)=>
+    `<div class="tv-d ${i<tC?'done':i===tC?'active':''}"></div>`).join('');
+}
+function loadT(){
+  tAns=false;buildTProg();
+  const q=tvQs[tC];
+  document.getElementById('tvQ').textContent=(tC+1)+'. '+q.q;
+  document.getElementById('tvOpts').innerHTML=q.opts.map((o,i)=>
+    `<button class="tv-btn" onclick="ansT(this,${i})"><span class="tv-letter">${'ABCD'[i]}</span>${o}</button>`).join('');
+  document.getElementById('tvFb').className='tv-fb';
+  document.getElementById('tvNext').style.display='none';
+}
+function ansT(btn,idx){
+  if(tAns)return;tAns=true;
+  const q=tvQs[tC];
+  document.querySelectorAll('.tv-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('correct');
+    else if(i===idx)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('tvFb');
+  if(idx===q.ans){tSc++;fb.className='tv-fb ok show';fb.textContent=q.ok;}
+  else{fb.className='tv-fb no show';fb.textContent=q.no;}
+  if(tC<tvQs.length-1){document.getElementById('tvNext').style.display='block';}
+  else{setTimeout(showTScore,1300);}
+}
+function tNext(){tC++;loadT();}
+function showTScore(){
+  document.getElementById('tvInner').style.display='none';
+  const s=document.getElementById('tvScore');s.className='tv-score show';
+  document.getElementById('tsN').textContent=tSc+'/'+tvQs.length;
+  const r=tSc<=2?['😅','Not bad for a first try — wait until you see our upcoming workshops!']:
+           tSc<=4?['🤓','Solid score! You clearly pay attention. We like that.']:
+                  ['🏆','Perfect knowledge! You\'re the kind of member that makes our SB shine.'];
+  document.getElementById('tsE').textContent=r[0];
+  document.getElementById('tsM').textContent=r[1];
+}
+function resetTrivia(){
+  tC=0;tSc=0;tAns=false;
+  document.getElementById('tvScore').className='tv-score';
+  document.getElementById('tvInner').style.display='block';
+  loadT();
+}
+loadT();
 </script>
 </body>
 </html>
